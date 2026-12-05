@@ -27,6 +27,9 @@ func TestHealthz(t *testing.T) {
 }
 
 func TestInfoReportsVersion(t *testing.T) {
+	// A Miabi pipeline step carries MIABI_APP_NAME, which would otherwise replace the default name.
+	t.Setenv("APP_NAME", "")
+	t.Setenv("MIABI_APP_NAME", "")
 	version = "1.2.3"
 	t.Cleanup(func() { version = "dev" })
 
